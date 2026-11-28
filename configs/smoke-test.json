@@ -1,0 +1,10 @@
+{
+  "sbs": 3,
+  "ues": 8,
+  "duration": 8,
+  "warmup": 3,
+  "meanArrival": 2,
+  "wakeDelay": 2,
+  "initialMode": "on",
+  "split": "test"
+}
