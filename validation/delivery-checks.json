@@ -1,0 +1,8 @@
+{
+  "paired_traffic_and_topology": true,
+  "active_user_snapshots": 3000,
+  "all_active_snapshots_served_at_least_1_mbps": true,
+  "rb_budgets_passed": true,
+  "qa_stages": 12,
+  "source_hashes_verified": true
+}

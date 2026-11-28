@@ -1,0 +1,60 @@
+#include "hetnet/environment.hpp"
+using namespace hetnet;
+using namespace ns3;
+
+int main(int argc, char** argv)
+{
+    HetnetConfig c;
+    CommandLine cmd(__FILE__);
+    cmd.AddValue("sbs", "Small cells", c.sbs);
+    cmd.AddValue("ues", "Users", c.ues);
+    cmd.AddValue("rbs", "Abstract equal-frequency resource units (not LTE PRBs)", c.rbs);
+    cmd.AddValue("bandwidth", "Total occupied bandwidth in Hz", c.bandwidth);
+    cmd.AddValue("episodes", "Independent finite-horizon episodes", c.episodes);
+    cmd.AddValue("duration", "Measured episode seconds; multiple of dt", c.duration);
+    cmd.AddValue("dt", "Decision interval seconds", c.dt);
+    cmd.AddValue("warmup", "Warmup seconds", c.warmup);
+    cmd.AddValue("daySeconds", "Seconds representing a 24-hour traffic cycle", c.daySeconds);
+    cmd.AddValue("startHour", "Traffic clock at first decision", c.startHour);
+    cmd.AddValue("meanArrival", "Mean attempted arrival spacing at average daily intensity", c.meanArrival);
+    cmd.AddValue("session", "Fixed session duration seconds", c.session);
+    cmd.AddValue("minDemand", "Minimum session Mbps", c.minDemand);
+    cmd.AddValue("maxDemand", "Maximum session Mbps", c.maxDemand);
+    cmd.AddValue("minQos", "QoS floor, clipped to user's demand", c.minQos);
+    cmd.AddValue("area", "Square area side meters", c.area);
+    cmd.AddValue("minDistance", "Minimum model distance meters", c.minDistance);
+    cmd.AddValue("shadowSigma", "Fixed per-link shadowing stddev dB; 0 disables", c.shadowSigma);
+    cmd.AddValue("macroTx", "Macro total transmit dBm", c.macroTx);
+    cmd.AddValue("smallTx", "Small-cell total transmit dBm", c.smallTx);
+    cmd.AddValue("sensitivity", "Minimum total received power dBm", c.sensitivity);
+    cmd.AddValue("noiseFigure", "Receiver noise figure dB", c.noiseFigure);
+    cmd.AddValue("macroP0", "Illustrative macro idle W per chain", c.macroP0);
+    cmd.AddValue("macroSlope", "Macro EARTH slope", c.macroSlope);
+    cmd.AddValue("macroTrx", "Macro chains", c.macroTrx);
+    cmd.AddValue("smallP0", "Illustrative small-cell idle W per chain", c.smallP0);
+    cmd.AddValue("smallSlope", "Small-cell EARTH slope", c.smallSlope);
+    cmd.AddValue("smallTrx", "Small-cell chains", c.smallTrx);
+    cmd.AddValue("sleepPower", "Sleep W per SBS", c.sleepPower);
+    cmd.AddValue("switchingJ", "Illustrative energy J per toggle", c.switchingJ);
+    cmd.AddValue("wakeDelay", "Boot duration seconds; no service or interference while booting", c.wakeDelay);
+    cmd.AddValue("wakePower", "Total supply watts while booting", c.wakePower);
+    cmd.AddValue("association", "rx | sinr | admission (small reference) | sbs-first (SINR-ranked full/QoS then macro)", c.association);
+    cmd.AddValue("unmetWeight", "Weight of interval unmet-demand fraction (0 disables)", c.unmetWeight);
+    cmd.AddValue("minSwitchInterval", "Minimum seconds since prior SBS toggle; blocked requests execute hold", c.minSwitchInterval);
+    cmd.AddValue("qosWeight", "Reward weight of mean QoS violation", c.qosWeight);
+    cmd.AddValue("seed", "Random seed", c.seed);
+    cmd.AddValue("run", "Independent random run", c.run);
+    cmd.AddValue("policy", "random|always-on|macro-only|threshold|scripted|stdin", c.policy);
+    cmd.AddValue("actionFile", "Whitespace-separated action IDs for scripted policy", c.actionFile);
+    cmd.AddValue("prefix", "Output path prefix; existing parent directory", c.prefix);
+    cmd.AddValue("selfTest", "Run deterministic invariant tests", c.selfTest);
+    cmd.AddValue("stateMode", "compact (SBS aggregates) or full (per-UE channels)", c.stateMode);
+    cmd.AddValue("initialMode", "random|on|off (baselines override ON/OFF)", c.initialMode);
+    cmd.AddValue("varyHour", "Randomize episode start hour", c.varyHour);
+    cmd.AddValue("varyTopology", "Regenerate topology each episode", c.varyTopology);
+    cmd.AddValue("split", "Dataset label train|validation|test; use distinct seeds/runs", c.split);
+    cmd.Parse(argc, argv);
+    Environment env(c);
+    env.Run();
+    return 0;
+}

@@ -1,0 +1,231 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "stages": [
+    {
+      "name": "lint",
+      "command": [
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\review_github_2026_11_02\\test_env\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "python",
+        "tests",
+        "tools"
+      ],
+      "exit_code": 0,
+      "seconds": 0.14000000001396984
+    },
+    {
+      "name": "format",
+      "command": [
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\review_github_2026_11_02\\test_env\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python",
+        "tests",
+        "tools"
+      ],
+      "exit_code": 0,
+      "seconds": 0.125
+    },
+    {
+      "name": "build",
+      "command": [
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\review_github_2026_11_02\\test_env\\Scripts\\python.exe",
+        "tools/build.py",
+        "--ns3-root",
+        "..\\review_ns3_347\\ns-3.47"
+      ],
+      "exit_code": 0,
+      "seconds": 17.07799999997951
+    },
+    {
+      "name": "cpp",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--exec",
+        "ctest",
+        "--test-dir",
+        "/mnt/c/Users/geha/.codex/.chatgpt-projects/g-p-6ac3e94d80748191b78cdae212761863/hetnet_qos_recovery_update/build/native",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1880000000819564
+    },
+    {
+      "name": "python",
+      "command": [
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\review_github_2026_11_02\\test_env\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\qos_recovery_qa_1102\\pytest.xml"
+      ],
+      "exit_code": 0,
+      "seconds": 14.265999999945052
+    },
+    {
+      "name": "sanitize-build",
+      "command": [
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\review_github_2026_11_02\\test_env\\Scripts\\python.exe",
+        "tools/build.py",
+        "--ns3-root",
+        "..\\review_ns3_347\\ns-3.47",
+        "--build-dir",
+        "build/sanitize",
+        "--sanitize"
+      ],
+      "exit_code": 0,
+      "seconds": 57.60900000005495
+    },
+    {
+      "name": "sanitize-cpp",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--exec",
+        "ctest",
+        "--test-dir",
+        "/mnt/c/Users/geha/.codex/.chatgpt-projects/g-p-6ac3e94d80748191b78cdae212761863/hetnet_qos_recovery_update/build/sanitize",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 0.25
+    },
+    {
+      "name": "sanitize-python",
+      "command": [
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\review_github_2026_11_02\\test_env\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\qos_recovery_qa_1102\\pytest-sanitize.xml"
+      ],
+      "exit_code": 0,
+      "seconds": 20.890999999945052
+    },
+    {
+      "name": "scale-40",
+      "command": [
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\review_github_2026_11_02\\test_env\\Scripts\\python.exe",
+        "-m",
+        "hetnet.compare",
+        "--config",
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\qos_recovery_qa_1102\\scale-40.json",
+        "--output",
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\qos_recovery_qa_1102\\scale-40",
+        "--seeds",
+        "12345",
+        "12346",
+        "12347"
+      ],
+      "exit_code": 0,
+      "seconds": 2.155999999959022
+    },
+    {
+      "name": "scale-50",
+      "command": [
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\review_github_2026_11_02\\test_env\\Scripts\\python.exe",
+        "-m",
+        "hetnet.compare",
+        "--config",
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\qos_recovery_qa_1102\\scale-50.json",
+        "--output",
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\qos_recovery_qa_1102\\scale-50",
+        "--seeds",
+        "12345",
+        "12346",
+        "12347"
+      ],
+      "exit_code": 0,
+      "seconds": 2.437000000034459
+    },
+    {
+      "name": "training-cli",
+      "command": [
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\review_github_2026_11_02\\test_env\\Scripts\\python.exe",
+        "-m",
+        "hetnet.train",
+        "--config",
+        "configs/smoke.json",
+        "--episodes",
+        "5",
+        "--output",
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\qos_recovery_qa_1102\\training"
+      ],
+      "exit_code": 0,
+      "seconds": 5.062999999965541
+    },
+    {
+      "name": "evaluation-cli",
+      "command": [
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\review_github_2026_11_02\\test_env\\Scripts\\python.exe",
+        "-m",
+        "hetnet.evaluate",
+        "--config",
+        "configs/smoke-test.json",
+        "--checkpoint",
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\qos_recovery_qa_1102\\training\\policy.pt",
+        "--output",
+        "C:\\Users\\geha\\.codex\\.chatgpt-projects\\g-p-6ac3e94d80748191b78cdae212761863\\qos_recovery_qa_1102\\evaluation",
+        "--seeds",
+        "54321",
+        "54322"
+      ],
+      "exit_code": 0,
+      "seconds": 4.39000000001397
+    }
+  ],
+  "versions": {
+    "numpy": "2.3.5",
+    "gymnasium": "1.0.0",
+    "torch": "2.10.0+cpu",
+    "pytest": "9.0.2",
+    "ruff": "0.14.4"
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "2c1034e85f2fd44495ea60ff610a3d00117cd0723fc12d39e34ee0314e2741e4",
+    "configs\\primary.json": "be0e7451866aabb512c222cade1f5c0d5b99bdb7f6e4fd740d320e8725adf505",
+    "configs\\sensitivity-50.json": "4eceef19b11c03e5bb5f274fddcedbfd4c8d9929c55cbc0de637c90084e48336",
+    "configs\\smoke-test.json": "3630bc980b411740b1c539afd5b0e26a4d3aca168a899f8dfc65333ebd17f2c8",
+    "configs\\smoke.json": "f467fdf8e225d7068f322f261fb163681d98a46caf6b4666c6c8d1b3c7887e82",
+    "include\\hetnet\\config.hpp": "123624c6dedf7f1668b741cbe24e552d6be410e35a07db9bac8e30d68320bb52",
+    "include\\hetnet\\environment.hpp": "d625b27ba82cc954a28d69ca48208d8c610d859ab69d744cdcf80a2a74c3df15",
+    "include\\hetnet\\types.hpp": "565f74409e7efdb2136836f583a97631655cdc2c5567e2577d3c8b39fdee6c6d",
+    "pyproject.toml": "b70f0de1fab16a029dca0c63d3f1dc010da8560805cc3c69d794009dd85f52cd",
+    "python\\hetnet\\__init__.py": "f3ae3749f8f856efc9fdf1bec609d7b475ca2a25989df71b9a5d5cff824130ff",
+    "python\\hetnet\\audit.py": "6a43d4bbdb870c08719c39a14a0e96f395c557999d0ec6d14782b810c149b9d8",
+    "python\\hetnet\\compare.py": "d6ca2aa2772c3195ddc1eaea41f6f3d5d36e9da0ffeebc90269e334f9291f312",
+    "python\\hetnet\\config.py": "a5af3a990f83d4d9e8965de244d6344812a156957a1d599dced677758c284c0a",
+    "python\\hetnet\\dqn.py": "8232e8b81adf87f5bffa06c09c638c3263e9c098dc8fbc7718e51a247b4955b4",
+    "python\\hetnet\\env.py": "ec9fcaed59a1d7680d52d39ca70e6b25a344cd8ea1791d3ceca4919b016efc14",
+    "python\\hetnet\\evaluate.py": "77abfe9e37d88cbebc9a0022d44ad45d328a9ce5651ba17a8883551b6da9566e",
+    "python\\hetnet\\runtime.py": "6ff8b57758c01225dfcf9aad0b9da99074e201efaf69b69ba9fd259ff4a6c670",
+    "python\\hetnet\\train.py": "3139d384a060b3a0cc2e5adaf1d1419e01dbd023b8dba6c3fd607720fb6ba89c",
+    "src\\admission.cpp": "42b03c6c648dd7373cf21c89051b08b566e078ebc6b2594d632cfe4cd1f91189",
+    "src\\control.cpp": "c14eaa8801637c14394f4c750b8c37cc9b21b8f7c3524f274a3d3abbf14abbb8",
+    "src\\environment.cpp": "ef301824c91ead80a06fd9e98e617113272c2e93a85444dcb1ae25dd064e1479",
+    "src\\logging.cpp": "0ed523846355a1dc1654ea4248eb7d21f7095b01ff16e16fa35917e03ab11dbf",
+    "src\\main.cpp": "f48edebad3a7e0b7ee63c0b5e5070206e087f88819d7428f69eda55b654c79f7",
+    "src\\observations.cpp": "2eb5eb58545517ffe6844cbacc0b6b3d60d45bf876d658414fbe7c82a655a820",
+    "src\\radio.cpp": "53fa30ad843494ca15022d7731b50cc907aff666846b80e8bad3c58a5621d000",
+    "src\\self_test.cpp": "e0a9a9ca28ea6f8e11da137a57646e348e452abade4c72723bcd77c1f354fb47",
+    "src\\topology.cpp": "589025652b609626cbb6befc6969dec6484d16ece8587910ea783538a2f1ff6d",
+    "src\\traffic.cpp": "bb8347b91c1c1dcf87e72aa6579fcbf595149a5c231631db9b3ddc1383a500a4",
+    "tests\\conftest.py": "c90c4465dbc05feddae1020b5d56ad09e633d44af793b300e871da687c3ce3e2",
+    "tests\\core_tests.cpp": "8dc1b6def82797d7be8ec7f9c38a1d2dcb7e849961263ea550c6affe371a6507",
+    "tests\\test_environment.py": "94753d4ef470fe81b33a0bfea6317907e724acd7e8caae718ee13ee935d6aa91",
+    "tests\\test_learner.py": "caf38e6da59922ed0a0d5a81a4030fe3374969e7f4b9cae0bd5dacd182805b2f",
+    "tools\\bootstrap_ns3.py": "e6ce1550c1d71b9cff9be7def4a45dfc888ee9bc5b338eecad894276601f9d00",
+    "tools\\build.py": "c656f62340f438c84381052a331d0ac4a4a41caecee6ea88dec76f6eb867bb12",
+    "tools\\qa.py": "13a148a1769e5e325d3a9c9893656d1760dc4256a0bc4f69fdf19196956f35d8"
+  },
+  "passed": true,
+  "scope": "software QA; not physical LTE validation, exhaustive proof or policy-quality evidence"
+}
