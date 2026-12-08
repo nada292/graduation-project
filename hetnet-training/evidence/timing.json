@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "scenario": {
+    "sbs": 40,
+    "ues": 150,
+    "rbs": 60,
+    "duration": 3600,
+    "dt": 900,
+    "warmup": 30,
+    "seed": 65020,
+    "run": 1,
+    "bandwidth": 15000000.0,
+    "meanArrival": 10,
+    "session": 5,
+    "minDemand": 1,
+    "maxDemand": 10,
+    "minQos": 1,
+    "sensitivity": -110,
+    "association": "sbs-first",
+    "stateMode": "compact",
+    "initialMode": "on",
+    "split": "train",
+    "minSwitchInterval": 3,
+    "switchingJ": 5,
+    "wakeDelay": 2,
+    "wakePower": 20
+  },
+  "times": {
+    "reset_and_warmup_s": 1.2223869149999995,
+    "environment_steps_s": 190.244312434,
+    "choose_actions_s": 0.027732664000003737,
+    "replay_store_s": 3.97139999890328e-05,
+    "gradient_updates_s": 0.049513139000019635
+  },
+  "steps": [
+    {
+      "choose_actions_s": 0.027016248000000687,
+      "environment_steps_s": 42.523809675,
+      "replay_store_s": 1.4862999996978488e-05,
+      "gradient_updates_s": 0.042505545000004474
+    },
+    {
+      "choose_actions_s": 0.00022740400000031968,
+      "environment_steps_s": 46.858623161999994,
+      "replay_store_s": 8.33800000066276e-06,
+      "gradient_updates_s": 0.0023090699999954722
+    },
+    {
+      "choose_actions_s": 0.00024242000000640473,
+      "environment_steps_s": 46.20592291,
+      "replay_store_s": 6.498999994164478e-06,
+      "gradient_updates_s": 0.0024558430000070075
+    },
+    {
+      "choose_actions_s": 0.0002465919999963262,
+      "environment_steps_s": 54.655956687000014,
+      "replay_store_s": 1.0013999997227074e-05,
+      "gradient_updates_s": 0.0022426810000126807
+    }
+  ],
+  "wall_s": 191.621233058,
+  "gradient_updates": 4,
+  "source_checkpoint_sha256": "04066dc285d33baa60716ca96d8d7c717b94410d7a70611e148e02955e0dc572",
+  "source_checkpoint_unchanged": true,
+  "binary_sha256": "2b8093b5e6a905019fa36405c0a39ea0443c200ce45ef5c6f9c273daabe21411",
+  "scope": "Four 900-second decisions, one simulated hour, copied learner with populated replay. Includes environment process/CSV/protocol overhead, not pure C++ CPU time. Excludes imports, checkpoint load/save and whole-day runtime; no 20-episode extrapolation.",
+  "environment_fraction_pct": 99.9193546004616,
+  "update_fraction_pct": 0.025839067106427072
+}

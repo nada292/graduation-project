@@ -1,0 +1,32 @@
+[
+  {
+    "author": "abanoub-wageh-lamie",
+    "original_path": "team/abanoub-wageh-lamie/code abanoub.cc",
+    "archive": "reference/submissions/abanoub-wageh-lamie/original.cc",
+    "sha256": "9c810c739d9a6472de8f28f9250b0960730898b7ac8e0ce8ea6f5a59856a53a1"
+  },
+  {
+    "author": "emm",
+    "original_path": "team/emm/hetnet-drlp (1).cc",
+    "archive": "reference/submissions/emm/original.cc",
+    "sha256": "1c82f0d837cceaf494451423ca987dd9ea3ea80c7633006e52125d1dffada73d"
+  },
+  {
+    "author": "kirolos-michel-georgy",
+    "original_path": "team/kirolos-michel-georgy/code no csv.cc",
+    "archive": "reference/submissions/kirolos-michel-georgy/original.cc",
+    "sha256": "d0f133db7f6af75b0ac8f3ba0251ef8fc8d04c83fd404a0ab345f9646d17b842"
+  },
+  {
+    "author": "nada",
+    "original_path": "team/nada/drl-hetnet-cre6db-baseline (1).cc",
+    "archive": "reference/submissions/nada/original.cc",
+    "sha256": "aaf47a484ab47ba7dea0d9b61e08f75b68db80008408e59f2acbb8c0b7415139"
+  },
+  {
+    "author": "omar",
+    "original_path": "team/omar/code last.cc",
+    "archive": "reference/submissions/omar/original.cc",
+    "sha256": "df45949d7133f743587d333a6ad8fd498c66ba33ac2620970a805ff448367c04"
+  }
+]

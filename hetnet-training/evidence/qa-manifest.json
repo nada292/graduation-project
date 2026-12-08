@@ -1,0 +1,226 @@
+{
+  "python": "3.13.7 (main, Sep 11 2026, 18:55:37) [GCC 15.2.0]",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "stages": [
+    {
+      "name": "lint",
+      "command": [
+        "/home/kirolos/hetnet-training/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "python",
+        "tests",
+        "tools"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11925380100001348
+    },
+    {
+      "name": "format",
+      "command": [
+        "/home/kirolos/hetnet-training/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "python",
+        "tests",
+        "tools"
+      ],
+      "exit_code": 0,
+      "seconds": 0.08351163699995823
+    },
+    {
+      "name": "build",
+      "command": [
+        "/home/kirolos/hetnet-training/bin/python",
+        "tools/build.py",
+        "--ns3-root",
+        "/home/kirolos/ns-allinone-3.43/ns-3.43"
+      ],
+      "exit_code": 0,
+      "seconds": 1.4547157940000375
+    },
+    {
+      "name": "cpp",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/mnt/c/Users/LOQ/.codex/.chatgpt-projects/g-p-6ac3e9172e40819184d4959a67101369/output/publish-kirolos/hetnet-training/build/native",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 0.13289930199999844
+    },
+    {
+      "name": "python",
+      "command": [
+        "/home/kirolos/hetnet-training/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=/home/kirolos/hetnet-training/qa-publish-dec09-03/pytest.xml"
+      ],
+      "exit_code": 0,
+      "seconds": 41.29291046100002
+    },
+    {
+      "name": "sanitize-build",
+      "command": [
+        "/home/kirolos/hetnet-training/bin/python",
+        "tools/build.py",
+        "--ns3-root",
+        "/home/kirolos/ns-allinone-3.43/ns-3.43",
+        "--build-dir",
+        "build/sanitize",
+        "--sanitize"
+      ],
+      "exit_code": 0,
+      "seconds": 0.9590405069999974
+    },
+    {
+      "name": "sanitize-cpp",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/mnt/c/Users/LOQ/.codex/.chatgpt-projects/g-p-6ac3e9172e40819184d4959a67101369/output/publish-kirolos/hetnet-training/build/sanitize",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 0.19336746000004723
+    },
+    {
+      "name": "sanitize-python",
+      "command": [
+        "/home/kirolos/hetnet-training/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=/home/kirolos/hetnet-training/qa-publish-dec09-03/pytest-sanitize.xml"
+      ],
+      "exit_code": 0,
+      "seconds": 42.61416623299999
+    },
+    {
+      "name": "scale-40",
+      "command": [
+        "/home/kirolos/hetnet-training/bin/python",
+        "-m",
+        "hetnet.compare",
+        "--config",
+        "/home/kirolos/hetnet-training/qa-publish-dec09-03/scale-40.json",
+        "--output",
+        "/home/kirolos/hetnet-training/qa-publish-dec09-03/scale-40",
+        "--seeds",
+        "12345",
+        "12346",
+        "12347"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7845124460000079
+    },
+    {
+      "name": "scale-50",
+      "command": [
+        "/home/kirolos/hetnet-training/bin/python",
+        "-m",
+        "hetnet.compare",
+        "--config",
+        "/home/kirolos/hetnet-training/qa-publish-dec09-03/scale-50.json",
+        "--output",
+        "/home/kirolos/hetnet-training/qa-publish-dec09-03/scale-50",
+        "--seeds",
+        "12345",
+        "12346",
+        "12347"
+      ],
+      "exit_code": 0,
+      "seconds": 0.8408025570000177
+    },
+    {
+      "name": "training-cli",
+      "command": [
+        "/home/kirolos/hetnet-training/bin/python",
+        "-m",
+        "hetnet.train",
+        "--config",
+        "configs/smoke.json",
+        "--episodes",
+        "5",
+        "--output",
+        "/home/kirolos/hetnet-training/qa-publish-dec09-03/training"
+      ],
+      "exit_code": 0,
+      "seconds": 2.8477788380000106
+    },
+    {
+      "name": "evaluation-cli",
+      "command": [
+        "/home/kirolos/hetnet-training/bin/python",
+        "-m",
+        "hetnet.evaluate",
+        "--config",
+        "configs/smoke-test.json",
+        "--checkpoint",
+        "/home/kirolos/hetnet-training/qa-publish-dec09-03/training/policy.pt",
+        "--output",
+        "/home/kirolos/hetnet-training/qa-publish-dec09-03/evaluation",
+        "--seeds",
+        "54321",
+        "54322"
+      ],
+      "exit_code": 0,
+      "seconds": 2.754260484000042
+    }
+  ],
+  "versions": {
+    "numpy": "2.3.5",
+    "gymnasium": "1.0.0",
+    "torch": "2.10.0+cpu",
+    "pytest": "9.0.2",
+    "ruff": "0.14.4"
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "365d0cf29a9a3955f5b4d716a5ab788b864d5727327a9bb1264b63d11ce570d2",
+    "configs/primary.json": "be0e7451866aabb512c222cade1f5c0d5b99bdb7f6e4fd740d320e8725adf505",
+    "configs/sensitivity-50.json": "4eceef19b11c03e5bb5f274fddcedbfd4c8d9929c55cbc0de637c90084e48336",
+    "configs/smoke-test.json": "3630bc980b411740b1c539afd5b0e26a4d3aca168a899f8dfc65333ebd17f2c8",
+    "configs/smoke.json": "f467fdf8e225d7068f322f261fb163681d98a46caf6b4666c6c8d1b3c7887e82",
+    "configs/train-24h.json": "4e8bab8c94bd5f6131c706ce87665226bf9f9c6378d415ca9b428672ee9be9e0",
+    "include/hetnet/config.hpp": "123624c6dedf7f1668b741cbe24e552d6be410e35a07db9bac8e30d68320bb52",
+    "include/hetnet/environment.hpp": "32949f5597323be28e59381951bc951e7bdda496a84088074bafee62ffda62a0",
+    "include/hetnet/types.hpp": "565f74409e7efdb2136836f583a97631655cdc2c5567e2577d3c8b39fdee6c6d",
+    "pyproject.toml": "b70f0de1fab16a029dca0c63d3f1dc010da8560805cc3c69d794009dd85f52cd",
+    "python/hetnet/__init__.py": "f3ae3749f8f856efc9fdf1bec609d7b475ca2a25989df71b9a5d5cff824130ff",
+    "python/hetnet/audit.py": "6a43d4bbdb870c08719c39a14a0e96f395c557999d0ec6d14782b810c149b9d8",
+    "python/hetnet/checkpoint.py": "eb1f2bd0fd5f416f0c0076ebbbbde2bb4a527b01c5f01fa486eb6fbf3ef23479",
+    "python/hetnet/compare.py": "d6ca2aa2772c3195ddc1eaea41f6f3d5d36e9da0ffeebc90269e334f9291f312",
+    "python/hetnet/config.py": "a5af3a990f83d4d9e8965de244d6344812a156957a1d599dced677758c284c0a",
+    "python/hetnet/dqn.py": "4ffd8ab8aa80806f271dbdea8ac671f1f1e65717dfe5412de78790b822114af6",
+    "python/hetnet/env.py": "c4a53ccff17b211140e88edff9d18b310feca00f74f655dbc33474dc8f8753ca",
+    "python/hetnet/evaluate.py": "c1dc2fdd3a83d8be93b404e94805f0c751f7acc395a403a6b111b83455134907",
+    "python/hetnet/runtime.py": "6ff8b57758c01225dfcf9aad0b9da99074e201efaf69b69ba9fd259ff4a6c670",
+    "python/hetnet/train.py": "4d581d4e6b3f34ece10e18e6aa69029999308f26655b46bb0270380623bdd50a",
+    "src/admission.cpp": "ddd05d4357882b32bf51a1e745eef1b728bc2bf5502d7ed55e7997ce8bc0b2ff",
+    "src/control.cpp": "c14eaa8801637c14394f4c750b8c37cc9b21b8f7c3524f274a3d3abbf14abbb8",
+    "src/environment.cpp": "ef301824c91ead80a06fd9e98e617113272c2e93a85444dcb1ae25dd064e1479",
+    "src/logging.cpp": "0ed523846355a1dc1654ea4248eb7d21f7095b01ff16e16fa35917e03ab11dbf",
+    "src/main.cpp": "f48edebad3a7e0b7ee63c0b5e5070206e087f88819d7428f69eda55b654c79f7",
+    "src/observations.cpp": "2eb5eb58545517ffe6844cbacc0b6b3d60d45bf876d658414fbe7c82a655a820",
+    "src/radio.cpp": "ebfb22ed80088239426711aac0ff29f0dcaeaaaf36249cd81bc3f34ee41ff71d",
+    "src/self_test.cpp": "e0a9a9ca28ea6f8e11da137a57646e348e452abade4c72723bcd77c1f354fb47",
+    "src/topology.cpp": "589025652b609626cbb6befc6969dec6484d16ece8587910ea783538a2f1ff6d",
+    "src/traffic.cpp": "bb8347b91c1c1dcf87e72aa6579fcbf595149a5c231631db9b3ddc1383a500a4",
+    "tests/conftest.py": "c90c4465dbc05feddae1020b5d56ad09e633d44af793b300e871da687c3ce3e2",
+    "tests/core_tests.cpp": "8dc1b6def82797d7be8ec7f9c38a1d2dcb7e849961263ea550c6affe371a6507",
+    "tests/test_environment.py": "94753d4ef470fe81b33a0bfea6317907e724acd7e8caae718ee13ee935d6aa91",
+    "tests/test_learner.py": "caf38e6da59922ed0a0d5a81a4030fe3374969e7f4b9cae0bd5dacd182805b2f",
+    "tests/test_resume.py": "74a91970337f7ee8de9f2968fde94c0eea61943369967a81ac9de2579487da7c",
+    "tools/bootstrap_ns3.py": "e6ce1550c1d71b9cff9be7def4a45dfc888ee9bc5b338eecad894276601f9d00",
+    "tools/build.py": "c656f62340f438c84381052a331d0ac4a4a41caecee6ea88dec76f6eb867bb12",
+    "tools/qa.py": "13a148a1769e5e325d3a9c9893656d1760dc4256a0bc4f69fdf19196956f35d8"
+  },
+  "passed": true,
+  "scope": "software QA; not physical LTE validation, exhaustive proof or policy-quality evidence"
+}

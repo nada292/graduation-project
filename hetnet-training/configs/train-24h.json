@@ -1,0 +1,12 @@
+{
+  "sbs": 40,
+  "ues": 150,
+  "duration": 86400,
+  "dt": 900,
+  "warmup": 30,
+  "initialMode": "on",
+  "association": "sbs-first",
+  "wakeDelay": 2,
+  "seed": 12345,
+  "split": "train"
+}
